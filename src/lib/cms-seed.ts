@@ -91,8 +91,10 @@ Below is our empirical Bill of Quantities (BOQ) based on actual ongoing construc
 
 ---
 
-### 1. Grey Structure Cost Summary (2,200 sq. ft @ PKR 2,650 / sq. ft)
-- **Total Grey Structure Cost**: **PKR 5,830,000 (~58.3 Lac)**
+### 1. Grey Structure Cost Summary (2,200 sq. ft @ PKR 3,100 / sq. ft — A+ Package)
+- **Total Grey Structure Cost (A+ Semi-Frame RCC)**: **PKR 6,820,000 (~68.2 Lac)**
+- **Alternative A++ Full-Frame RCC (Seismic 2B @ PKR 4,500 / sq. ft)**: **PKR 9,900,000 (~99.0 Lac)**
+- *Reference Brochure Baseline (2,650 sq. ft): PKR 82.15 Lac (A+) | PKR 1.1925 Crore (A++). Subject to final approved BOQ.*
 
 #### Key Grey Structure Material Quantities:
 - **Cement**: ~1,100 Bags (Fauji / Bestway Grade 53) @ PKR 1,420/bag = PKR 1,562,000
@@ -116,10 +118,10 @@ Below is our empirical Bill of Quantities (BOQ) based on actual ongoing construc
 
 ---
 
-### 3. Total Turnkey Budget
-- **Grey Structure**: PKR 58.3 Lac
+### 3. Total Turnkey Budget (A+ Grey + Finishing)
+- **Grey Structure (A+ Package)**: PKR 68.2 Lac
 - **A+ Luxury Finishing**: PKR 61.6 Lac
-- **Grand Total (Plot Excluded)**: **PKR 1.199 Crore (~1.20 Crore)**
+- **Grand Total (Plot Excluded)**: **PKR 1.298 Crore (~1.30 Crore)**
 
 > Download the full printable 2D architectural blueprint and complete BOQ schedule in our [Floor Plans & Construction section](/floor-plans).`,
   },
@@ -214,7 +216,8 @@ Both **New City Phase 2** (Wah Cantt) and **Faisal Hills** (Taxila/MPCHS) have w
 ];
 
 export const INITIAL_MATERIAL_RATES: CMSMaterialRates = {
-  greyStructureRatePerSqFtPKR: 2650,
+  greyStructureRatePerSqFtPKR: 3100,
+  greyStructureAPlusPlusRatePerSqFtPKR: 4500,
   premiumFinishRatePerSqFtPKR: 2800,
   executiveFinishRatePerSqFtPKR: 4300,
   cementBagPKR: 1420,

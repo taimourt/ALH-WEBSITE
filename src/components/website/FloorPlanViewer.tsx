@@ -376,8 +376,10 @@ export function FloorPlanViewer({ plan, className = '' }: FloorPlanViewerProps) 
               <div className="space-y-2.5 text-xs">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-[#AAAAAA] block">Grey Structure (A+ Grade):</span>
-                    <span className="text-[10px] text-[#CCCCCC]">PKR 2,450 / SqFt (Steel/Cement/Bricks)</span>
+                    <span className="text-[#AAAAAA] block">Grey Structure (A+ Semi-Frame RCC):</span>
+                    <span className="text-[10px] text-[#CCCCCC]">
+                      PKR {plan.boqCostEstimates.greyStructureRatePerSqFt.toLocaleString()} / SqFt (A++ Full-Frame: PKR 4,500 / SqFt)
+                    </span>
                   </div>
                   <span className="font-bold text-emerald-400">
                     <PriceDisplay amount={plan.boqCostEstimates.greyStructureTotalPKR} />

@@ -657,7 +657,7 @@ export const INVESTMENT_REPORTS: InvestmentReport[] = [
     publishedDate: 'August 2026',
     author: 'Engr. Hammad Khan — Head of Engineering',
     keyTakeaways: [
-      'Standard Grey Structure cost currently averages PKR 2,450 – 2,750 per SqFt.',
+      'Grey Structure packages are PKR 3,100/SqFt (A+ Semi-Frame RCC) and PKR 4,500/SqFt (A++ Full-Frame RCC, Seismic Zone 2B), subject to final approved BOQ.',
       'A+ Luxury Turnkey finishing ranges between PKR 4,800 – 5,600 per SqFt depending on imported marble vs porcelain tiles.',
       'Integrating 10KW Solar Net-Metering during structural layout reduces total lifetime energy operational expenses by 82%.',
     ],

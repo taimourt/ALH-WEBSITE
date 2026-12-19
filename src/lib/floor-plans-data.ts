@@ -95,8 +95,8 @@ export const FLOOR_PLANS_DATA: FloorPlanItem[] = [
       'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80',
     ],
     boqCostEstimates: {
-      greyStructureRatePerSqFt: 2450,
-      greyStructureTotalPKR: 5267500, // ~52.6 Lakh
+      greyStructureRatePerSqFt: 3100,
+      greyStructureTotalPKR: 6665000, // ~66.65 Lakh (A+ Semi-Frame RCC)
       premiumFinishingRatePerSqFt: 4600,
       premiumFinishingTotalPKR: 9890000, // ~98.9 Lakh
       executiveSignatureRatePerSqFt: 5800,
@@ -166,8 +166,8 @@ export const FLOOR_PLANS_DATA: FloorPlanItem[] = [
       'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80',
     ],
     boqCostEstimates: {
-      greyStructureRatePerSqFt: 2450,
-      greyStructureTotalPKR: 7840000, // ~78.4 Lakh
+      greyStructureRatePerSqFt: 3100,
+      greyStructureTotalPKR: 9920000, // ~99.2 Lakh (A+ Semi-Frame RCC)
       premiumFinishingRatePerSqFt: 4600,
       premiumFinishingTotalPKR: 14720000, // ~1.47 Crore
       executiveSignatureRatePerSqFt: 5800,
@@ -237,8 +237,8 @@ export const FLOOR_PLANS_DATA: FloorPlanItem[] = [
       'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=80',
     ],
     boqCostEstimates: {
-      greyStructureRatePerSqFt: 2450,
-      greyStructureTotalPKR: 9677500, // ~96.7 Lakh
+      greyStructureRatePerSqFt: 3100,
+      greyStructureTotalPKR: 12245000, // ~1.22 Crore (A+ Semi-Frame RCC)
       premiumFinishingRatePerSqFt: 4600,
       premiumFinishingTotalPKR: 18170000, // ~1.81 Crore
       executiveSignatureRatePerSqFt: 5800,
@@ -308,8 +308,8 @@ export const FLOOR_PLANS_DATA: FloorPlanItem[] = [
       'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=800&q=80',
     ],
     boqCostEstimates: {
-      greyStructureRatePerSqFt: 2450,
-      greyStructureTotalPKR: 15190000, // ~1.51 Crore
+      greyStructureRatePerSqFt: 3100,
+      greyStructureTotalPKR: 19220000, // ~1.92 Crore (A+ Semi-Frame RCC)
       premiumFinishingRatePerSqFt: 4600,
       premiumFinishingTotalPKR: 28520000, // ~2.85 Crore
       executiveSignatureRatePerSqFt: 5800,
@@ -378,8 +378,8 @@ export const FLOOR_PLANS_DATA: FloorPlanItem[] = [
       'https://images.unsplash.com/photo-1600573472592-401b489a3cdc?auto=format&fit=crop&w=800&q=80',
     ],
     boqCostEstimates: {
-      greyStructureRatePerSqFt: 2450,
-      greyStructureTotalPKR: 5635000,
+      greyStructureRatePerSqFt: 3100,
+      greyStructureTotalPKR: 7130000, // ~71.3 Lakh (A+ Semi-Frame RCC)
       premiumFinishingRatePerSqFt: 4600,
       premiumFinishingTotalPKR: 10580000,
       executiveSignatureRatePerSqFt: 5800,

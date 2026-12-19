@@ -67,9 +67,9 @@ export const CONSTRUCTION_RATES: Record<ServiceCategory, Record<ConstructionQual
     LUXURY_A_PLUS: 9500, // PKR 9,500 / sqft (Spanish/Italian marble, smart home, double height lobby)
   },
   CONSTRUCTION_GREY_STRUCTURE: {
-    STANDARD: 2800,      // PKR 2,800 / sqft (Grade 60 Steel, Bestway/Fauji cement, A-quality brick)
-    PREMIUM_A: 3300,     // PKR 3,300 / sqft (Mughal/Amreli 60-grade, water-proofing, copper piping)
-    LUXURY_A_PLUS: 3800, // PKR 3,800 / sqft (Heavy seismic RCC design, termite treatment, PPRC)
+    STANDARD: 3100,      // PKR 3,100 / sqft — A+ Package (Semi-Frame RCC, Grade 60 Steel, Awwal Special Bricks)
+    PREMIUM_A: 3100,     // PKR 3,100 / sqft — Executive A+ Package (Semi-Frame RCC, Marble DPC, Dual-Stage Termite)
+    LUXURY_A_PLUS: 4500, // PKR 4,500 / sqft — Signature A++ Package (Full-Frame RCC Seismic 2B, 4G Bricks, Dr. Fixit/Sika)
   },
   RENOVATION_INTERIOR: {
     STANDARD: 2200,      // PKR 2,200 / sqft
@@ -179,11 +179,17 @@ export function generateConstructionWhatsAppQuote(params: {
   const estimate = calculateConstructionEstimate(serviceCategory, coveredAreaSqFt, qualityTier);
   const serviceInfo = SERVICE_CATEGORY_LABELS[serviceCategory] || SERVICE_CATEGORY_LABELS.CONSTRUCTION_TURNKEY;
 
-  const qualityLabels: Record<ConstructionQuality, string> = {
-    STANDARD: 'Standard Grade-A Execution',
-    PREMIUM_A: 'Premium Executive A-Quality (Imported Fixtures & Semi-Solid Wood)',
-    LUXURY_A_PLUS: 'Ultra-Luxury A+ Signature (Spanish/Italian Tiles & Custom Millwork)',
-  };
+  const qualityLabels: Record<ConstructionQuality, string> = serviceCategory === 'CONSTRUCTION_GREY_STRUCTURE'
+    ? {
+        STANDARD: 'A+ Package — Executive Semi-Frame RCC (PKR 3,100 / sq.ft)',
+        PREMIUM_A: 'A+ Package — Executive Semi-Frame RCC (PKR 3,100 / sq.ft)',
+        LUXURY_A_PLUS: 'A++ Package — Signature Full-Frame RCC Seismic 2B (PKR 4,500 / sq.ft)',
+      }
+    : {
+        STANDARD: 'Standard Grade-A Execution',
+        PREMIUM_A: 'Premium Executive A-Quality (Imported Fixtures & Semi-Solid Wood)',
+        LUXURY_A_PLUS: 'Ultra-Luxury A+ Signature (Spanish/Italian Tiles & Custom Millwork)',
+      };
 
   return `*ASAD LAND HOLDINGS — CONSTRUCTION & TURNKEY QUOTATION* 🏗️✨
 

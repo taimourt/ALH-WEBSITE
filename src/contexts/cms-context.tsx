@@ -288,8 +288,8 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       elevation3dRender: partial.elevation3dRender || 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000&auto=format&fit=crop',
       gallery: partial.gallery || ['https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000&auto=format&fit=crop'],
       boqCostEstimates: partial.boqCostEstimates || {
-        greyStructureRatePerSqFt: 2650,
-        greyStructureTotalPKR: area * 2650,
+        greyStructureRatePerSqFt: 3100,
+        greyStructureTotalPKR: area * 3100,
         premiumFinishingRatePerSqFt: 2800,
         premiumFinishingTotalPKR: area * 2800,
         executiveSignatureRatePerSqFt: 4300,

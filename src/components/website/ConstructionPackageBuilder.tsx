@@ -81,7 +81,7 @@ const PLOT_PRESETS: PlotPreset[] = [
 ];
 
 type FloorOption = 'SINGLE' | 'DOUBLE' | 'TRIPLE_BASEMENT';
-type QualityTier = 'GREY' | 'APLUS_LUXURY' | 'ULTRA_EXECUTIVE';
+type QualityTier = 'GREY' | 'GREY_A_PLUS_PLUS' | 'APLUS_LUXURY' | 'ULTRA_EXECUTIVE';
 
 interface TierSpec {
   id: QualityTier;
@@ -95,28 +95,44 @@ interface TierSpec {
 const QUALITY_TIERS: TierSpec[] = [
   {
     id: 'GREY',
-    name: 'Grey Structure Engineering',
-    tagline: 'Rock-solid structural core engineered strictly with verified Grade 60 steel and fresh Wah Cement.',
-    ratePerSqFt: 2650,
-    badge: 'CORE STRUCTURE',
+    name: 'Grey Structure — A+ Package (Semi-Frame RCC)',
+    tagline: 'Executive A+ semi-frame RCC columns & plinth beams designed for dampness (saim) prevention and crisp architectural lines.',
+    ratePerSqFt: 3100,
+    badge: 'A+ GREY',
     specs: [
-      'Certified Grade 60 Deformed Rebar with mill test reports',
-      'Fresh OPC Cement batch procurement from Wah Cement',
-      'First-Class Kiln Red Bricks (A-Awal) with water soaking',
-      'Lawrencepur coarse river sand & Margalla machine crush',
-      'Marble Strip DPC anti-seepage capillary barrier',
-      'Heavy-gauge PPRC water supply & Class-D PVC conduits',
-      'Termite barrier soil treatment (Bifenthrin spray)',
+      'Grade 60 Steel (Mughal / FF / Pak Steel)',
+      'Bestway / Fauji OPC + SRC cement in foundations',
+      'Awwal Special hand-sorted low-salt bricks',
+      '100% Washed Crush (3/4" & 1/2" mix) & Lawrencepur sand',
+      'MasterFit PPRC (PN-20) & Adamjee / Dura-Duct conduits',
+      'Bitumen + Marble slab DPC & dual-stage termite spray',
+      'Precision ply shuttering, 16-gauge gate frame & 18-gauge grills',
+    ],
+  },
+  {
+    id: 'GREY_A_PLUS_PLUS',
+    name: 'Grey Structure — A++ Package (Full-Frame RCC)',
+    tagline: 'Signature full-frame RCC structure (Seismic Zone 2B compliant) built for maximum resilience and longevity — as seen in our videos.',
+    ratePerSqFt: 4500,
+    badge: 'AS SEEN IN VIDEOS',
+    specs: [
+      'Full RCC frame structure (Seismic Zone 2B compliant)',
+      'Grade 60 Deformed Steel (Amreli / Agha / Mughal Supreme)',
+      'Maple Leaf / Bestway / Fauji OPC + SRC in foundations & DPC',
+      '4G Hand-made A+ bricks & 100% lab-tested washed crush',
+      'Dadex / Popular PN-20 PPRC & 16-gauge GI boxes + earthing',
+      'Bitumen + polythene + Marble DPC + Dr. Fixit / Sika chemical',
+      '3-stage termite spray, laser-leveled ply shuttering & 14-gauge gate',
     ],
   },
   {
     id: 'APLUS_LUXURY',
     name: 'A+ Luxury Turnkey Finishing',
     tagline: 'Complete move-in ready turnkey villa with imported tiles, ash wood doors, and luxury kitchen.',
-    ratePerSqFt: 5450,
+    ratePerSqFt: 5900,
     badge: 'MOST POPULAR',
     specs: [
-      'Everything in Grey Structure Engineering included',
+      'Everything in Grey Structure A+ Package included',
       'Full Spanish & imported 60×120 cm porcelain floor tiles',
       'Solid Ash-wood main door & semi-solid interior doors',
       'Double-glazed thermal break aluminum / UPVC window glazing',
@@ -129,7 +145,7 @@ const QUALITY_TIERS: TierSpec[] = [
     id: 'ULTRA_EXECUTIVE',
     name: 'Ultra-Executive Smart Villa',
     tagline: 'State-of-the-art architectural luxury with Italian marble, smart home automation, and hybrid solar.',
-    ratePerSqFt: 6950,
+    ratePerSqFt: 7400,
     badge: 'FLAGSHIP LUXURY',
     specs: [
       'Everything in A+ Luxury Turnkey included',
@@ -160,16 +176,21 @@ export const ConstructionPackageBuilder: React.FC = () => {
   const selectedPreset = PLOT_PRESETS.find((p) => p.id === selectedPlotId);
   const activeTierSpec = QUALITY_TIERS.find((t) => t.id === qualityTier)!;
 
-  const currentTierRatePerSqFt = (() => {
-    if (qualityTier === 'GREY') return materialRates?.greyStructureRatePerSqFtPKR || 2650;
-    if (qualityTier === 'APLUS_LUXURY') {
-      return (materialRates?.greyStructureRatePerSqFtPKR || 2650) + (materialRates?.premiumFinishRatePerSqFtPKR || 2800);
+  const getTierRatePerSqFt = (tierId: QualityTier): number => {
+    const greyAPlus = materialRates?.greyStructureRatePerSqFtPKR || 3100;
+    const greyAPlusPlus = materialRates?.greyStructureAPlusPlusRatePerSqFtPKR || 4500;
+    if (tierId === 'GREY') return greyAPlus;
+    if (tierId === 'GREY_A_PLUS_PLUS') return greyAPlusPlus;
+    if (tierId === 'APLUS_LUXURY') {
+      return greyAPlus + (materialRates?.premiumFinishRatePerSqFtPKR || 2800);
     }
-    if (qualityTier === 'ULTRA_EXECUTIVE') {
-      return (materialRates?.greyStructureRatePerSqFtPKR || 2650) + (materialRates?.executiveFinishRatePerSqFtPKR || 4300);
+    if (tierId === 'ULTRA_EXECUTIVE') {
+      return greyAPlus + (materialRates?.executiveFinishRatePerSqFtPKR || 4300);
     }
     return activeTierSpec.ratePerSqFt;
-  })();
+  };
+
+  const currentTierRatePerSqFt = getTierRatePerSqFt(qualityTier);
 
   // Calculate covered area multiplier based on floor choice
   let floorMultiplier = 1;
@@ -377,7 +398,7 @@ export const ConstructionPackageBuilder: React.FC = () => {
                           </span>
                         </div>
                         <span className="text-sm font-mono font-black text-[#FEFEFE]">
-                          PKR {tier.ratePerSqFt.toLocaleString()} <span className="text-[10px] font-normal text-[#888888]">/ SqFt</span>
+                          PKR {getTierRatePerSqFt(tier.id).toLocaleString()} <span className="text-[10px] font-normal text-[#888888]">/ SqFt</span>
                         </span>
                       </div>
 
@@ -487,7 +508,9 @@ export const ConstructionPackageBuilder: React.FC = () => {
               <div className="flex items-center justify-between border-b border-[#262626] pb-4 mb-6">
                 <div>
                   <span className="text-[10px] font-mono uppercase tracking-widest text-[#888888] block">
-                    TOTAL ESTIMATED TURNKEY COST
+                    {qualityTier === 'GREY' || qualityTier === 'GREY_A_PLUS_PLUS'
+                      ? 'ESTIMATED GREY STRUCTURE COST*'
+                      : 'TOTAL ESTIMATED TURNKEY COST*'}
                   </span>
                   <div className="text-3xl sm:text-4xl font-black text-amber-400 font-mono tracking-tight mt-1">
                     PKR {(totalProjectCost / 10000000).toFixed(2)} <span className="text-lg font-bold text-[#FEFEFE]">Crore</span>

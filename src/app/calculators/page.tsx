@@ -88,7 +88,7 @@ export default function CalculatorsPage() {
   // ---------------------------------------------------------------------------
   const [constAreaSqFt, setConstAreaSqFt] = useState<number>(2400);
   const [constTier, setConstTier] = useState<'GREY' | 'A_PLUS'>('A_PLUS');
-  const constRatePerSqFt = constTier === 'GREY' ? 2550 : 5200;
+  const constRatePerSqFt = constTier === 'GREY' ? 3100 : 5200;
   const totalConstCost = constAreaSqFt * constRatePerSqFt;
 
   // ---------------------------------------------------------------------------

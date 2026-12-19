@@ -33,6 +33,7 @@ export interface CMSFloorPlan extends FloorPlanItem {
 
 export interface CMSMaterialRates {
   greyStructureRatePerSqFtPKR: number;
+  greyStructureAPlusPlusRatePerSqFtPKR?: number;
   premiumFinishRatePerSqFtPKR: number;
   executiveFinishRatePerSqFtPKR: number;
   cementBagPKR: number;

@@ -33,7 +33,7 @@ export default function InvestmentPage() {
         <StatBlock value="18.4%" label="Kohistan Enclave CAGR" sublabel="5-Year compound annual growth rate for Block A." />
         <StatBlock value="8.2%" label="Peak Rental Yield" sublabel="Achieved on turnkey modern villas in Wah Cantt." />
         <StatBlock value="100%" label="Title Verification" sublabel="CDA / RDA & Cantt Board verified titles." />
-        <StatBlock value="PKR 2,450" label="Grey Structure Baseline" sublabel="Current 2026 engineering cost per SqFt." />
+        <StatBlock value="PKR 3,100" label="Grey Structure Baseline" sublabel="A+ Semi-Frame RCC per SqFt (A++ Full-Frame: PKR 4,500)." />
       </div>
 
       {/* 3. HISTORICAL RATE CHART SECTION */}

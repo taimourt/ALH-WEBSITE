@@ -40,7 +40,7 @@ export const INITIAL_KNOWLEDGE_BASE: KnowledgeItem[] = [
     id: 'kb-4',
     title: 'Turnkey Construction Cost Baseline 2026',
     category: 'CONSTRUCTION_BOQ',
-    content: 'Standard Grey Structure: PKR 2,450-2,750 per SqFt. A+ Luxury Finishing: PKR 4,800-5,600 per SqFt based on Wah Cement Works OPC and Grade 60 Steel.',
+    content: 'Grey Structure Packages (5 Marla / 2,650 SqFt baseline, subject to final approved BOQ): A+ Package (Executive Semi-Frame RCC) at PKR 3,100/SqFt (~PKR 82.15 Lakh) and A++ Package (Signature Full-Frame RCC, Seismic Zone 2B) at PKR 4,500/SqFt (~PKR 1.1925 Crore). A+ Luxury Turnkey Finishing: PKR 4,800-5,600/SqFt.',
     source: 'Engineering Division BOQ Standard',
     updatedAt: '2026-09-05',
     status: 'ACTIVE',

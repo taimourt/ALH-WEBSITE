@@ -353,8 +353,10 @@ export default function WPAdminDashboard() {
                   <strong className="text-sm text-[#1d2327]">PKR {materialRates.bricks1000PKR.toLocaleString()} / 1,000</strong>
                 </div>
                 <div className="bg-[#f6f7f7] p-2.5 rounded border border-[#dcdcde]">
-                  <span className="text-[11px] text-[#646970] block">Grey Structure Rate</span>
-                  <strong className="text-sm text-[#1d2327]">PKR {materialRates.greyStructureRatePerSqFtPKR} / sq ft</strong>
+                  <span className="text-[11px] text-[#646970] block">Grey Structure (A+ / A++)</span>
+                  <strong className="text-sm text-[#1d2327]">
+                    PKR {materialRates.greyStructureRatePerSqFtPKR.toLocaleString()} / {(materialRates.greyStructureAPlusPlusRatePerSqFtPKR ?? 4500).toLocaleString()}
+                  </strong>
                 </div>
               </div>
 

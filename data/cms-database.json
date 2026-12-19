@@ -73,10 +73,10 @@
       "readTimeMinutes": 9,
       "status": "published",
       "publishedAt": "2026-09-24T14:30:00.000Z",
-      "updatedAt": "2026-09-24T14:30:00.000Z",
+      "updatedAt": "2026-12-19T13:42:08.845732Z",
       "views": 2890,
       "featured": true,
-      "content": "## 2026 Construction Economics in Wah & Islamabad\n\nWith fluctuating steel and cement prices in Pakistan, prospective home builders frequently ask: *\"How much does it genuinely cost to build an executive double-storey 5 Marla house today?\"*\n\nBelow is our empirical Bill of Quantities (BOQ) based on actual ongoing construction projects executed by Asad Land Holdings turnkey construction division.\n\n---\n\n### Total Covered Area Specifications\n- **Plot Dimensions**: 25 ft × 45 ft (125 sq. yards / 1,125 sq. ft plot area)\n- **Ground Floor Covered Area**: 1,025 sq. ft\n- **First Floor Covered Area**: 975 sq. ft\n- **Mumty / Staircase Tower**: 200 sq. ft\n- **Total Covered Area**: **2,200 sq. ft**\n\n---\n\n### 1. Grey Structure Cost Summary (2,200 sq. ft @ PKR 2,650 / sq. ft)\n- **Total Grey Structure Cost**: **PKR 5,830,000 (~58.3 Lac)**\n\n#### Key Grey Structure Material Quantities:\n- **Cement**: ~1,100 Bags (Fauji / Bestway Grade 53) @ PKR 1,420/bag = PKR 1,562,000\n- **Deformed Steel (Grade 60)**: ~8.5 Tons (Mughal / Amreli) @ PKR 260,000/ton = PKR 2,210,000\n- **Red Bricks (Awwal)**: ~62,000 Bricks @ PKR 14,500/1000 = PKR 899,000\n- **Ravi Sand & Chenab Sand**: PKR 380,000\n- **Margalla Crush (Fine & Coarse)**: PKR 420,000\n- **Underground Plumbing & PVC Piping**: PKR 359,000\n\n---\n\n### 2. A+ Executive Finishing Package (2,200 sq. ft @ PKR 2,800 / sq. ft)\n- **Total Finishing Cost**: **PKR 6,160,000 (~61.6 Lac)**\n\n#### Key Premium Finishing Elements:\n1. 60×120cm Spanish/Porcelain floor & bath tiles.\n2. Solid Ash Wood entry doors & high-gloss UV acrylic kitchen cabinets with quartz stone countertops.\n3. Grohe / Master concealed bath sanitary fittings with tempered glass shower cabins.\n4. Pakistan Cables pure copper wiring with Schneider Electric switches.\n5. Berger / Dulux WeatherShield anti-fungal exterior & Silk vinyl emulsion interior.\n\n---\n\n### 3. Total Turnkey Budget\n- **Grey Structure**: PKR 58.3 Lac\n- **A+ Luxury Finishing**: PKR 61.6 Lac\n- **Grand Total (Plot Excluded)**: **PKR 1.199 Crore (~1.20 Crore)**\n\n> Download the full printable 2D architectural blueprint and complete BOQ schedule in our [Floor Plans & Construction section](/floor-plans)."
+      "content": "## 2026 Construction Economics in Wah & Islamabad\n\nWith fluctuating steel and cement prices in Pakistan, prospective home builders frequently ask: *\"How much does it genuinely cost to build an executive double-storey 5 Marla house today?\"*\n\nBelow is our empirical Bill of Quantities (BOQ) based on actual ongoing construction projects executed by Asad Land Holdings turnkey construction division.\n\n---\n\n### Total Covered Area Specifications\n- **Plot Dimensions**: 25 ft × 45 ft (125 sq. yards / 1,125 sq. ft plot area)\n- **Ground Floor Covered Area**: 1,025 sq. ft\n- **First Floor Covered Area**: 975 sq. ft\n- **Mumty / Staircase Tower**: 200 sq. ft\n- **Total Covered Area**: **2,200 sq. ft**\n\n---\n\n### 1. Grey Structure Cost Summary (2,200 sq. ft @ PKR 3,100 / sq. ft — A+ Package)\n- **Total Grey Structure Cost (A+ Semi-Frame RCC)**: **PKR 6,820,000 (~68.2 Lac)**\n- **Alternative A++ Full-Frame RCC (Seismic 2B @ PKR 4,500 / sq. ft)**: **PKR 9,900,000 (~99.0 Lac)**\n- *Reference Brochure Baseline (2,650 sq. ft): PKR 82.15 Lac (A+) | PKR 1.1925 Crore (A++). Subject to final approved BOQ.*\n\n#### Key Grey Structure Material Quantities:\n- **Cement**: ~1,100 Bags (Fauji / Bestway Grade 53) @ PKR 1,420/bag = PKR 1,562,000\n- **Deformed Steel (Grade 60)**: ~8.5 Tons (Mughal / Amreli) @ PKR 260,000/ton = PKR 2,210,000\n- **Red Bricks (Awwal)**: ~62,000 Bricks @ PKR 14,500/1000 = PKR 899,000\n- **Ravi Sand & Chenab Sand**: PKR 380,000\n- **Margalla Crush (Fine & Coarse)**: PKR 420,000\n- **Underground Plumbing & PVC Piping**: PKR 359,000\n\n---\n\n### 2. A+ Executive Finishing Package (2,200 sq. ft @ PKR 2,800 / sq. ft)\n- **Total Finishing Cost**: **PKR 6,160,000 (~61.6 Lac)**\n\n#### Key Premium Finishing Elements:\n1. 60×120cm Spanish/Porcelain floor & bath tiles.\n2. Solid Ash Wood entry doors & high-gloss UV acrylic kitchen cabinets with quartz stone countertops.\n3. Grohe / Master concealed bath sanitary fittings with tempered glass shower cabins.\n4. Pakistan Cables pure copper wiring with Schneider Electric switches.\n5. Berger / Dulux WeatherShield anti-fungal exterior & Silk vinyl emulsion interior.\n\n---\n\n### 3. Total Turnkey Budget (A+ Grey + Finishing)\n- **Grey Structure (A+ Package)**: PKR 68.2 Lac\n- **A+ Luxury Finishing**: PKR 61.6 Lac\n- **Grand Total (Plot Excluded)**: **PKR 1.298 Crore (~1.30 Crore)**\n\n> Download the full printable 2D architectural blueprint and complete BOQ schedule in our [Floor Plans & Construction section](/floor-plans)."
     },
     {
       "id": "post-3",
@@ -402,8 +402,8 @@
         "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80"
       ],
       "boqCostEstimates": {
-        "greyStructureRatePerSqFt": 2450,
-        "greyStructureTotalPKR": 5267500,
+        "greyStructureRatePerSqFt": 3100,
+        "greyStructureTotalPKR": 6665000,
         "premiumFinishingRatePerSqFt": 4600,
         "premiumFinishingTotalPKR": 9890000,
         "executiveSignatureRatePerSqFt": 5800,
@@ -564,8 +564,8 @@
         "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80"
       ],
       "boqCostEstimates": {
-        "greyStructureRatePerSqFt": 2450,
-        "greyStructureTotalPKR": 7840000,
+        "greyStructureRatePerSqFt": 3100,
+        "greyStructureTotalPKR": 9920000,
         "premiumFinishingRatePerSqFt": 4600,
         "premiumFinishingTotalPKR": 14720000,
         "executiveSignatureRatePerSqFt": 5800,
@@ -726,8 +726,8 @@
         "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=80"
       ],
       "boqCostEstimates": {
-        "greyStructureRatePerSqFt": 2450,
-        "greyStructureTotalPKR": 9677500,
+        "greyStructureRatePerSqFt": 3100,
+        "greyStructureTotalPKR": 12245000,
         "premiumFinishingRatePerSqFt": 4600,
         "premiumFinishingTotalPKR": 18170000,
         "executiveSignatureRatePerSqFt": 5800,
@@ -887,8 +887,8 @@
         "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=800&q=80"
       ],
       "boqCostEstimates": {
-        "greyStructureRatePerSqFt": 2450,
-        "greyStructureTotalPKR": 15190000,
+        "greyStructureRatePerSqFt": 3100,
+        "greyStructureTotalPKR": 19220000,
         "premiumFinishingRatePerSqFt": 4600,
         "premiumFinishingTotalPKR": 28520000,
         "executiveSignatureRatePerSqFt": 5800,
@@ -1048,8 +1048,8 @@
         "https://images.unsplash.com/photo-1600573472592-401b489a3cdc?auto=format&fit=crop&w=800&q=80"
       ],
       "boqCostEstimates": {
-        "greyStructureRatePerSqFt": 2450,
-        "greyStructureTotalPKR": 5635000,
+        "greyStructureRatePerSqFt": 3100,
+        "greyStructureTotalPKR": 7130000,
         "premiumFinishingRatePerSqFt": 4600,
         "premiumFinishingTotalPKR": 10580000,
         "executiveSignatureRatePerSqFt": 5800,
@@ -1113,7 +1113,7 @@
     }
   ],
   "materialRates": {
-    "greyStructureRatePerSqFtPKR": 2650,
+    "greyStructureRatePerSqFtPKR": 3100,
     "premiumFinishRatePerSqFtPKR": 2800,
     "executiveFinishRatePerSqFtPKR": 4300,
     "cementBagPKR": 1420,
@@ -1124,7 +1124,8 @@
     "electricCablesBundlePKR": 18500,
     "plumbingPipesPerFtPKR": 320,
     "paintDrumPKR": 22000,
-    "lastUpdated": "2026-10-02T10:58:11.535Z"
+    "lastUpdated": "2026-12-19T13:42:08.845541Z",
+    "greyStructureAPlusPlusRatePerSqFtPKR": 4500
   },
   "videos": [
     {

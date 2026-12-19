@@ -17,6 +17,9 @@ export default function WPAdminRatesPage() {
   const { materialRates, updateMaterialRates } = useCMS();
 
   const [greyRate, setGreyRate] = useState(materialRates.greyStructureRatePerSqFtPKR);
+  const [greyAPlusPlusRate, setGreyAPlusPlusRate] = useState(
+    materialRates.greyStructureAPlusPlusRatePerSqFtPKR ?? 4500
+  );
   const [premiumFinishRate, setPremiumFinishRate] = useState(materialRates.premiumFinishRatePerSqFtPKR);
   const [execFinishRate, setExecFinishRate] = useState(materialRates.executiveFinishRatePerSqFtPKR);
 
@@ -38,6 +41,7 @@ export default function WPAdminRatesPage() {
     try {
       await updateMaterialRates({
         greyStructureRatePerSqFtPKR: Number(greyRate),
+        greyStructureAPlusPlusRatePerSqFtPKR: Number(greyAPlusPlusRate),
         premiumFinishRatePerSqFtPKR: Number(premiumFinishRate),
         executiveFinishRatePerSqFtPKR: Number(execFinishRate),
         cementBagPKR: Number(cement),
@@ -60,9 +64,10 @@ export default function WPAdminRatesPage() {
     }
   };
 
-  // Preview Calculations
-  const sample5MarlaArea = 2200;
+  // Preview Calculations (Brochure baseline: 5 Marla = 2,650 sq. ft.)
+  const sample5MarlaArea = 2650;
   const sample5MarlaGreyCost = sample5MarlaArea * greyRate;
+  const sample5MarlaGreyAPlusPlusCost = sample5MarlaArea * greyAPlusPlusRate;
   const sample5MarlaTurnkeyCost = sample5MarlaArea * (greyRate + premiumFinishRate);
 
   return (
@@ -102,13 +107,13 @@ export default function WPAdminRatesPage() {
             Turnkey Construction Packages (Per Sq. Ft Rate in PKR)
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
             <div className="bg-[#f6f7f7] p-3 rounded border border-[#dcdcde]">
               <label className="block font-bold text-[#1d2327] mb-1">
-                Grey Structure Rate / Sq. Ft
+                Grey Structure A+ / Sq. Ft
               </label>
               <p className="text-[11px] text-[#646970] mb-2">
-                Foundation, brick masonry, RCC slabs, underground plumbing & conduits.
+                Executive A+ Semi-Frame RCC, Grade 60 steel, Awwal Special bricks, marble DPC.
               </p>
               <div className="flex items-center gap-2">
                 <span className="text-xs font-semibold text-[#646970]">PKR</span>
@@ -116,6 +121,25 @@ export default function WPAdminRatesPage() {
                   type="number"
                   value={greyRate}
                   onChange={(e) => setGreyRate(Number(e.target.value))}
+                  className="w-full px-2.5 py-1.5 border border-[#8c8f94] rounded text-sm font-bold text-[#1d2327] outline-none"
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="bg-[#f6f7f7] p-3 rounded border border-[#dcdcde]">
+              <label className="block font-bold text-[#1d2327] mb-1">
+                Grey Structure A++ / Sq. Ft
+              </label>
+              <p className="text-[11px] text-[#646970] mb-2">
+                Signature Full-Frame RCC (Seismic 2B), 4G bricks, Sika/Dr. Fixit, 3-stage termite.
+              </p>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-semibold text-[#646970]">PKR</span>
+                <input
+                  type="number"
+                  value={greyAPlusPlusRate}
+                  onChange={(e) => setGreyAPlusPlusRate(Number(e.target.value))}
                   className="w-full px-2.5 py-1.5 border border-[#8c8f94] rounded text-sm font-bold text-[#1d2327] outline-none"
                   required
                 />
@@ -283,17 +307,23 @@ export default function WPAdminRatesPage() {
             Live Client Estimate Calculation Preview
           </h3>
           <p className="text-[#646970]">
-            Based on these updated values, a standard <strong>5 Marla house (2,200 sq. ft covered area)</strong> will compute as:
+            Based on these updated values, a standard <strong>5 Marla house (2,650 sq. ft covered area)</strong> will compute as:
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
             <div className="bg-white p-3 rounded border border-[#c3c4c7]">
-              <span className="text-[#646970] block">Estimated Grey Structure Cost:</span>
+              <span className="text-[#646970] block">Grey Structure A+ (Semi-Frame):</span>
               <strong className="text-sm text-[#1d2327]">
-                PKR {sample5MarlaGreyCost.toLocaleString()} ({(sample5MarlaGreyCost / 100000).toFixed(1)} Lac)
+                PKR {sample5MarlaGreyCost.toLocaleString()} ({(sample5MarlaGreyCost / 100000).toFixed(2)} Lac)
               </strong>
             </div>
             <div className="bg-white p-3 rounded border border-[#c3c4c7]">
-              <span className="text-[#646970] block">Estimated Turnkey A+ Executive Cost:</span>
+              <span className="text-[#646970] block">Grey Structure A++ (Full-Frame 2B):</span>
+              <strong className="text-sm text-[#1d2327]">
+                PKR {sample5MarlaGreyAPlusPlusCost.toLocaleString()} ({(sample5MarlaGreyAPlusPlusCost / 10000000).toFixed(4)} Cr)
+              </strong>
+            </div>
+            <div className="bg-white p-3 rounded border border-[#c3c4c7]">
+              <span className="text-[#646970] block">Turnkey (A+ Grey + Finishing):</span>
               <strong className="text-sm text-[#00a32a]">
                 PKR {sample5MarlaTurnkeyCost.toLocaleString()} ({(sample5MarlaTurnkeyCost / 10000000).toFixed(2)} Crore)
               </strong>
