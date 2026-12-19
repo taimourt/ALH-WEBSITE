@@ -54,29 +54,54 @@ export default function SocietiesPage() {
       </div>
 
       {/* ------------------------------------------------------------------ */}
-      {/* FEATURED SPOTLIGHT: KOHISTAN ENCLAVE DEDICATED PORTAL              */}
+      {/* FEATURED SPOTLIGHTS: DEDICATED WAH CANTT PORTALS                   */}
       {/* ------------------------------------------------------------------ */}
-      <div className="mb-12 p-6 sm:p-8 bg-gradient-to-br from-[#0B0F19] to-slate-900 text-white rounded-lg border border-amber-500/50 shadow-xl">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+        <div className="p-6 sm:p-8 bg-gradient-to-br from-[#0B0F19] to-slate-900 text-white rounded-lg border border-amber-500/50 shadow-xl flex flex-col justify-between gap-6">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold">
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
               <span>Wah Cantt Benchmark • Dedicated Portal</span>
             </div>
             <h3 className="text-xl sm:text-2xl font-black font-mono tracking-tight uppercase text-white">
-              Kohistan Enclave — Official Master Page & 2026 Rate Sheet
+              Kohistan Enclave — Official Portal & 2026 Rate Sheet
             </h3>
-            <p className="text-xs sm:text-sm text-slate-300 font-sans max-w-2xl leading-relaxed">
-              Explore our dedicated, in-depth guide covering Block A Executive Mansions, Block B family plots, Overseas Block, 100% underground utilities, and real transacted rate benchmarks with instant lead booking.
+            <p className="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed">
+              Block A Executive Mansions, Block B family plots, Overseas Block, 100% underground utilities, and real transacted rate benchmarks with instant lead booking.
             </p>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div>
             <Link
               href="/kohistan-enclave"
               className="px-6 py-3.5 bg-amber-400 hover:bg-amber-300 text-black font-mono text-xs uppercase font-black tracking-wider transition-colors inline-flex items-center gap-2 rounded"
             >
               <span>Explore Kohistan Enclave Portal</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+
+        <div className="p-6 sm:p-8 bg-gradient-to-br from-[#0B0F19] to-slate-900 text-white rounded-lg border border-emerald-500/50 shadow-xl flex flex-col justify-between gap-6">
+          <div className="space-y-2">
+            <div className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-bold">
+              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+              <span>M-1 Corridor Mega Township • Dedicated Portal</span>
+            </div>
+            <h3 className="text-xl sm:text-2xl font-black font-mono tracking-tight uppercase text-white">
+              New City Phase 2 — Official Portal & 2026 Rate Sheet
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed">
+              Executive & Overseas Blocks, Commercial Arcade 1 & 2, 3-minute M-1 Motorway access, block-by-block guides, and real transacted pricing with instant lead capture.
+            </p>
+          </div>
+
+          <div>
+            <Link
+              href="/new-city-phase-2"
+              className="px-6 py-3.5 bg-emerald-400 hover:bg-emerald-300 text-black font-mono text-xs uppercase font-black tracking-wider transition-colors inline-flex items-center gap-2 rounded"
+            >
+              <span>Explore New City Phase 2 Portal</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

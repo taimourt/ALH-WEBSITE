@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     '',
     '/kohistan-enclave',
+    '/new-city-phase-2',
     '/properties',
     '/societies',
     '/investment',

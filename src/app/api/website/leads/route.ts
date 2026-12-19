@@ -118,8 +118,15 @@ export async function POST(request: Request) {
         console.warn('Prisma Lead creation fallback (DB unavailable or dev mode):', dbErr);
       }
 
+    const projectLabel =
+      societyId === 'new-city-phase-2-wah' || societyId === 'new-city-phase-2'
+        ? 'New City Phase 2 Wah Cantt'
+        : societyId === 'kohistan-enclave'
+        ? 'Kohistan Enclave Wah Cantt'
+        : societyId || 'Asad Land Holdings Website';
+
     // 3. Dispatch Email Notification to taimour.one@gmail.com
-    const emailSubject = `🚀 New Lead [${societyId ? societyId.toUpperCase() : 'WEBSITE'}]: ${name} (${phone})`;
+    const emailSubject = `🚀 New Lead [${projectLabel.toUpperCase()}]: ${name} (${phone})`;
     const emailHtml = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden;">
         <div style="background-color: #0b0f19; color: #ffffff; padding: 24px; text-align: center;">
@@ -129,7 +136,7 @@ export async function POST(request: Request) {
         
         <div style="padding: 24px; background-color: #ffffff;">
           <div style="background: #fdfbf7; border-left: 4px solid #d09a40; padding: 12px 16px; margin-bottom: 20px;">
-            <p style="margin: 0; font-weight: bold; color: #2d3748; font-size: 15px;">Target Project: ${societyId || 'Kohistan Enclave Wah Cantt'}</p>
+            <p style="margin: 0; font-weight: bold; color: #2d3748; font-size: 15px;">Target Project: ${projectLabel}</p>
             <p style="margin: 4px 0 0; font-size: 12px; color: #718096;">Lead ID: ${leadId} | Received: ${new Date().toLocaleString('en-US', { timeZone: 'Asia/Karachi' })} PKT</p>
           </div>
 
@@ -164,7 +171,7 @@ export async function POST(request: Request) {
           </table>
 
           <div style="margin-top: 24px; text-align: center;">
-            <a href="https://wa.me/${phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hello ${name}, thank you for your inquiry on Kohistan Enclave with Asad Land Holdings. How can I assist you with plot details and current rates?`)}"
+            <a href="https://wa.me/${phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hello ${name}, thank you for your inquiry on ${projectLabel} with Asad Land Holdings. How can I assist you with plot details and current rates?`)}"
                style="display: inline-block; background-color: #16a34a; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 14px;">
               Contact Client on WhatsApp Now
             </a>
@@ -172,7 +179,7 @@ export async function POST(request: Request) {
         </div>
 
         <div style="background-color: #f7fafc; padding: 14px; text-align: center; font-size: 11px; color: #a0aec0; border-top: 1px solid #edf2f7;">
-          This lead was automatically captured from Asad Land Holdings Kohistan Enclave Portal.<br />
+          This lead was automatically captured from Asad Land Holdings ${projectLabel} Portal.<br />
           Target notification mailbox: ${NOTIFICATION_EMAIL}
         </div>
       </div>

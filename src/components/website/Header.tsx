@@ -69,7 +69,11 @@ export const Header: React.FC = () => {
               const isActive = pathname === item.href;
               
               if (item.label === 'Societies') {
-                const isSocietiesActive = isActive || pathname.startsWith('/societies') || pathname === '/kohistan-enclave';
+                const isSocietiesActive =
+                  isActive ||
+                  pathname.startsWith('/societies') ||
+                  pathname === '/kohistan-enclave' ||
+                  pathname === '/new-city-phase-2';
                 return (
                   <div key={item.href} className="relative group py-1">
                     <Link
@@ -105,6 +109,22 @@ export const Header: React.FC = () => {
                         <ChevronRight className="w-3.5 h-3.5" />
                       </Link>
 
+                      <Link
+                        href="/new-city-phase-2"
+                        className="flex items-center justify-between px-3 py-2.5 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500 hover:text-black transition-colors mb-2"
+                      >
+                        <div>
+                          <div className="text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5">
+                            <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                            <span>New City Phase 2</span>
+                          </div>
+                          <div className="text-[10px] text-slate-300 font-sans normal-case tracking-normal">
+                            Dedicated Portal, Blocks & M-1 Rates
+                          </div>
+                        </div>
+                        <ChevronRight className="w-3.5 h-3.5" />
+                      </Link>
+
                       <div className="text-[9px] font-mono uppercase text-[#777777] px-3 py-1">
                         Societies Directory
                       </div>
@@ -132,7 +152,7 @@ export const Header: React.FC = () => {
                       </div>
 
                       <Link
-                        href="/societies/new-city-phase-2-wah"
+                        href="/new-city-phase-2"
                         className="flex items-center justify-between px-3 py-1.5 text-[10px] text-[#AAAAAA] hover:text-white hover:bg-white/5 rounded transition-colors"
                       >
                         <span>New City Phase 2</span>
@@ -248,13 +268,20 @@ export const Header: React.FC = () => {
                   <span className="flex items-center gap-2"><MapPin className="w-3.5 h-3.5 text-[#CCCCCC]" /> Housing Societies & Maps</span>
                   <ChevronRight className="w-3.5 h-3.5 text-[#888888]" />
                 </Link>
-                <div className="pl-4 pb-1 pt-0.5">
+                <div className="pl-4 pb-1 pt-0.5 space-y-1.5">
                   <Link
                     href="/kohistan-enclave"
                     className="flex items-center justify-between py-2 px-3 bg-amber-500/10 border border-amber-500/30 rounded text-amber-400 font-bold text-xs"
                   >
                     <span className="flex items-center gap-1.5">⭐ Kohistan Enclave (Official Portal)</span>
                     <ChevronRight className="w-3.5 h-3.5 text-amber-400" />
+                  </Link>
+                  <Link
+                    href="/new-city-phase-2"
+                    className="flex items-center justify-between py-2 px-3 bg-emerald-500/10 border border-emerald-500/30 rounded text-emerald-400 font-bold text-xs"
+                  >
+                    <span className="flex items-center gap-1.5">New City Phase 2 (Dedicated Portal)</span>
+                    <ChevronRight className="w-3.5 h-3.5 text-emerald-400" />
                   </Link>
                 </div>
                 <Link
