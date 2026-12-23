@@ -8,6 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '',
     '/kohistan-enclave',
     '/new-city-phase-2',
+    '/construction',
+    '/floor-plans',
     '/properties',
     '/societies',
     '/investment',

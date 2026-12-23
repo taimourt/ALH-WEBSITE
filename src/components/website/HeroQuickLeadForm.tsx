@@ -4,10 +4,12 @@ import React, { useState } from 'react';
 import { Send, CheckCircle2, MessageSquare, ShieldCheck, Lock, ArrowRight } from 'lucide-react';
 
 export function HeroQuickLeadForm() {
+  const [intent, setIntent] = useState<'BUY' | 'BUILD'>('BUY');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [society, setSociety] = useState('Kohistan Enclave');
   const [size, setSize] = useState('5 Marla');
+  const [buildPackage, setBuildPackage] = useState('A+ Grey (PKR 3,100/sqft)');
   const [submitting, setSubmitting] = useState(false);
   const [submittedLead, setSubmittedLead] = useState<{ leadId: string; name: string } | null>(null);
   const [errorMessage, setErrorMessage] = useState('');
@@ -30,11 +32,26 @@ export function HeroQuickLeadForm() {
           name: name.trim(),
           phone: phone.trim(),
           whatsapp: phone.trim(),
-          societyId: society.toLowerCase().replace(/\s+/g, '-'),
+          societyId:
+            intent === 'BUILD'
+              ? 'construction-division'
+              : society.toLowerCase().replace(/\s+/g, '-'),
+          propertyType: intent === 'BUILD' ? 'CONSTRUCTION' : 'PROPERTY',
           size,
-          requirement: `Main Hero Inquiry: ${size} in ${society}`,
-          leadSource: 'HOMEPAGE_HERO_QUICK_FORM',
-          notes: 'Captured via Homepage Hero Fast Lead Form. Target delivery: taimour.one@gmail.com',
+          block: society,
+          purpose: intent === 'BUILD' ? buildPackage : 'Property Purchase / Investment',
+          requirement:
+            intent === 'BUILD'
+              ? `Hero Construction Inquiry: ${buildPackage} — ${size} in ${society}`
+              : `Hero Marketing Inquiry: ${size} in ${society}`,
+          leadSource:
+            intent === 'BUILD'
+              ? 'HOMEPAGE_HERO_CONSTRUCTION_FORM'
+              : 'HOMEPAGE_HERO_QUICK_FORM',
+          notes:
+            intent === 'BUILD'
+              ? 'Captured via Homepage Hero Form (Build a House tab).'
+              : 'Captured via Homepage Hero Form (Buy a Plot/Property tab).',
         }),
       });
 
@@ -107,8 +124,36 @@ export function HeroQuickLeadForm() {
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-3.5">
+          {/* Segmented Marketing vs Construction Intent Toggle */}
+          <div className="grid grid-cols-2 gap-1 p-1 bg-[#F0F0F0] border border-[#D4D4D4] font-mono text-[10px] uppercase font-bold">
+            <button
+              type="button"
+              onClick={() => setIntent('BUY')}
+              className={`py-2 px-2 transition-colors ${
+                intent === 'BUY'
+                  ? 'bg-[#000000] text-[#FEFEFE]'
+                  : 'text-[#555555] hover:text-[#000000]'
+              }`}
+            >
+              Buy Plot / Property
+            </button>
+            <button
+              type="button"
+              onClick={() => setIntent('BUILD')}
+              className={`py-2 px-2 transition-colors ${
+                intent === 'BUILD'
+                  ? 'bg-[#d09a40] text-[#000000]'
+                  : 'text-[#555555] hover:text-[#000000]'
+              }`}
+            >
+              Build a House
+            </button>
+          </div>
+
           <p className="text-xs text-[#555555] font-sans leading-relaxed">
-            Receive verified on-ground plot rates, transfer fee breakdowns, and off-market inventory directly from our principal desk.
+            {intent === 'BUY'
+              ? 'Get verified project availability, payment plans, and real transacted rates across our marketed townships.'
+              : 'Request an itemized BOQ for A+ (PKR 3,100/sqft), A++ (PKR 4,500/sqft), or turnkey luxury villa construction.'}
           </p>
 
           {errorMessage && (
@@ -147,18 +192,18 @@ export function HeroQuickLeadForm() {
             />
           </div>
 
-          {/* Target Society & Plot Size (2-columns) */}
+          {/* Target Project & Size */}
           <div className="grid grid-cols-2 gap-2.5">
             <div>
               <label className="block text-[10px] font-mono uppercase tracking-wider text-[#333333] mb-1 font-bold">
-                Target Society
+                {intent === 'BUILD' ? 'Plot Location' : 'Target Project'}
               </label>
               <select
                 value={society}
                 onChange={(e) => setSociety(e.target.value)}
                 className="w-full px-2 py-2 bg-[#F7F7F7] border border-[#CCCCCC] text-[#000000] text-[11px] font-sans rounded-none focus:outline-none focus:border-[#000000]"
               >
-                <option value="Kohistan Enclave">⭐ Kohistan Enclave</option>
+                <option value="Kohistan Enclave">Kohistan Enclave</option>
                 <option value="New City Phase 2">New City Phase 2</option>
                 <option value="Multi Gardens B-17">Multi Gardens B-17</option>
                 <option value="Faisal Hills Taxila">Faisal Hills Taxila</option>
@@ -180,11 +225,29 @@ export function HeroQuickLeadForm() {
                 <option value="7 Marla">7 Marla (30×60)</option>
                 <option value="10 Marla">10 Marla (35×70)</option>
                 <option value="1 Kanal">1 Kanal (50×90)</option>
-                <option value="Commercial Plaza">Commercial Plaza</option>
-                <option value="Constructed House">Constructed House</option>
+                {intent === 'BUY' && <option value="Commercial Plaza">Commercial Plaza</option>}
+                {intent === 'BUY' && <option value="Constructed House">Constructed House</option>}
               </select>
             </div>
           </div>
+
+          {intent === 'BUILD' && (
+            <div>
+              <label className="block text-[10px] font-mono uppercase tracking-wider text-[#333333] mb-1 font-bold">
+                Construction Package
+              </label>
+              <select
+                value={buildPackage}
+                onChange={(e) => setBuildPackage(e.target.value)}
+                className="w-full px-2 py-2 bg-[#F7F7F7] border border-[#CCCCCC] text-[#000000] text-[11px] font-sans rounded-none focus:outline-none focus:border-[#000000]"
+              >
+                <option value="A+ Grey (PKR 3,100/sqft)">A+ Grey Structure — PKR 3,100 / sq. ft.</option>
+                <option value="A++ Grey (PKR 4,500/sqft)">A++ Grey Structure — PKR 4,500 / sq. ft.</option>
+                <option value="A+ Turnkey Finishing">A+ Luxury Turnkey Finishing</option>
+                <option value="Ultra-Executive Smart Villa">Ultra-Executive Smart Villa</option>
+              </select>
+            </div>
+          )}
 
           {/* Submit Button */}
           <div className="pt-1">
@@ -201,7 +264,7 @@ export function HeroQuickLeadForm() {
               ) : (
                 <>
                   <Send className="w-3.5 h-3.5" />
-                  <span>REQUEST REAL RATE REPORT</span>
+                  <span>{intent === 'BUILD' ? 'REQUEST CONSTRUCTION BOQ' : 'REQUEST REAL RATE REPORT'}</span>
                 </>
               )}
             </button>

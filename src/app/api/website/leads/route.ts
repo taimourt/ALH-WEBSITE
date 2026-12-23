@@ -119,7 +119,9 @@ export async function POST(request: Request) {
       }
 
     const projectLabel =
-      societyId === 'new-city-phase-2-wah' || societyId === 'new-city-phase-2'
+      societyId === 'construction-division'
+        ? 'Construction & Engineering Division'
+        : societyId === 'new-city-phase-2-wah' || societyId === 'new-city-phase-2'
         ? 'New City Phase 2 Wah Cantt'
         : societyId === 'kohistan-enclave'
         ? 'Kohistan Enclave Wah Cantt'

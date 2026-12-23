@@ -58,7 +58,7 @@ export const Footer: React.FC = () => {
           {/* Quick Sitemap Links */}
           <div className="font-mono">
             <h4 className="text-xs uppercase tracking-[0.2em] font-bold text-[#FEFEFE] mb-4">
-              Properties & Societies
+              Marketed Projects
             </h4>
             <ul className="space-y-2.5 text-xs text-[#D4D4D4]">
               <li>
@@ -92,9 +92,15 @@ export const Footer: React.FC = () => {
           {/* Tools & Market Insights */}
           <div className="font-mono">
             <h4 className="text-xs uppercase tracking-[0.2em] font-bold text-[#FEFEFE] mb-4">
-              Intelligence & Tools
+              Construction & Tools
             </h4>
             <ul className="space-y-2.5 text-xs text-[#D4D4D4]">
+              <li>
+                <Link href="/construction" className="text-amber-400 font-bold hover:text-amber-300 transition-colors flex items-center gap-1">
+                  <span>Construction Division</span>
+                  <ArrowUpRight className="w-3 h-3" />
+                </Link>
+              </li>
               <li>
                 <Link href="/overseas" className="text-amber-400 font-bold hover:text-amber-300 transition-colors flex items-center gap-1">
                   <span>Overseas Pakistani Desk</span>
